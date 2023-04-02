@@ -1,0 +1,1 @@
+The difference between this automatic pagination of and the similar methods used for *Adobe Digital Editions* page numbers or Kindle "Locations" is that the latter two calculate pages based on the full contents of the HTML files. *Print Page Approximator* omits all HTML tags and other markup, trying to consider only the *actually readable* text of each file.
