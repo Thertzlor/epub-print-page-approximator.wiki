@@ -11,8 +11,9 @@ Using the `-p` or `--pagingmode` argument you can choose how the script will go 
 ---
 # ToC Pages
 Back in the days of paper many physical books had a table of contents which included page numbers because paper didn't support links. The `-t` or `--tocpages` argument lets us use this ancient knowledge to guarantee that our generated page numbers don't get too inaccurate.  
-The only requirement is that our ebook has a functioning table of contents as well.
-The argument accepts a list of page numbers, each corresponding to a chapter.
+The only requirement is that our ebook has a functioning table of contents as well.  
+The argument accepts a list of page numbers, each corresponding to a chapter, or a list of index:value pairs.  
+We'll cover the simple list first:
 
 In this example we have a book with 100 pages and 5 chapters and we know that the chapters begin on page 5, 20, 50, 70 and 90 respectively:
 ```powershell
@@ -21,12 +22,19 @@ py .\page_approximator.py ".\book.epub" 100 --tocpages 5 20 50 70 90
 
 Now that we can map those pages to specific parts of the book using the toc.ncx/nav.xhtml of the file the script only needs to interpolate page numbers in the ranges between those known pages, increasing the accuracy immensely.
 
-It's required that the number of the `--tocpages` list matches the number of content markers in the ebook. If they do not match, the script will abort and show a message listing all entries in the table of contents for reference.  
+When using a basic list, it's required that the number of the `--tocpages` list matches the number of content markers in the ebook. If they do not match, the script will abort and show a message listing all entries in the table of contents for reference.  
 Chapters can be skipped by putting a 0 in their position.
 Should we only want to map every second chapter we can modify our previous example to this:
 ```powershell
 py .\page_approximator.py ".\book.epub" 100 --tocpages 5 0 50 0 90
 ```
+If we only know a tiny number of page positions (such as when a book's table of contents only lists the pages for sections but not individual chapters), creating a chapter list of mostly `0` can be annoying. This is where the secondary mode of index:value pairs comes in handy.  
+Instead of listing all page positions in order of chapter markers we list a chapter index and a page number separated by `:`. All other values are automatically assumed to be `0`.  
+Converted into index:value pairs theprevious example looks like this:
+```powershell
+py .\page_approximator.py ".\book.epub" 100 --tocpages '1:5' '3:50' '5:90'
+```
+As we can see the `0` entries are no longer necessary and we can also provide entries in any order.
 
 If one of the entries in the `--tocpages` list specifies page 1, and the location of that file is not the absolute beginning of the book, the script will automatically add a "0th" page onto which all content before the actual first page will be pushed.  
 According to "proper" publishing convention the front matter before page 1 should be numbered in Roman numerals, which is the subject of the next section.
