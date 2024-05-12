@@ -24,7 +24,6 @@ This is a more detailed breakdown of the selector's capabilities:
 * The order of the selectors needs to be kept the same, even with omissions. A selector like `#pg_*[epub:type=pagebreak]` is **not** valid.
 * Selecting more than one tag, class or attribute/value pair is not supported.
 
-If the ebook is in the EPUB
 # Deriving Page Numbers
 By default the logic that the script uses to determine which page the found page break tag actually represents works as follows:
 * If the tag contains any text, that text will be used as the name of the page.
