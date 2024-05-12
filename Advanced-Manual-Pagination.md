@@ -13,6 +13,7 @@ Using the `-p` or `--pagingmode` argument you can choose how the script will go 
 Back in the days of paper many physical books had a table of contents which included page numbers because paper didn't support links. The `-t` or `--tocpages` argument lets us use this ancient knowledge to guarantee that our generated page numbers don't get too inaccurate.  
 The only requirement is that our ebook has a functioning table of contents as well.  
 The argument accepts a list of page numbers, each corresponding to a chapter, or a list of index:value pairs.  
+
 We'll cover the simple list first:
 
 In this example we have a book with 100 pages and 5 chapters and we know that the chapters begin on page 5, 20, 50, 70 and 90 respectively:
@@ -78,7 +79,7 @@ Our first data point is the fact that the number of pages is listed at 336, so w
 ```powershell
 py .\page_approximator.py ".\sirens.epub" 336
 ```
-The result looks good, but comparing it to the Table of Contents in the Google Books preview shows that while the total page count is the same, there's some increasing divergenge; The first few chapters are pretty close, chapter 3 should start on page 62, in our calculations it became 65. Chapter 4 which be 95 is already off by 5 at page 100. At the end of the book we're off by 10 pages, with the epilogue starting on page 308 and 318 respectively.
+The result looks good, but comparing it to the Table of Contents in the Google Books preview shows that while the total page count is the same, there's some increasing divergence; The first few chapters are pretty close, chapter 3 should start on page 62, in our calculations it became 65. Chapter 4 which be 95 is already off by 5 at page 100. At the end of the book we're off by 10 pages, with the epilogue starting on page 308 and 318 respectively.
 
 We can do better, so let's refine our approach. Looking again at the preview of the print edition, we see that the lines in the printed text are pretty short, only about 56 characters per line, so we factor this in using the lines+maximum paging mode:
 ```powershell
